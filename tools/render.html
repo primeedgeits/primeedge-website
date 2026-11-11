@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Product renders</title>
+<style>
+  html, body { margin: 0; background: transparent; }
+  .cell { position: relative; width: var(--w, 900px); height: var(--h, 700px); }
+  .cell canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<!-- Export tool: open tools/render.html?model=mnvr&explode=0&yaw=-0.6&w=900&h=700 and take a screenshot.
+     Used to make the product images in assets/img/renders/. Not linked from the site. -->
+<div class="cell" id="cell"><canvas id="c" data-mode="still"></canvas></div>
+<script type="module">
+  const q = new URLSearchParams(location.search);
+  const cell = document.getElementById("cell");
+  const c = document.getElementById("c");
+  cell.style.setProperty("--w", (q.get("w") || 900) + "px");
+  cell.style.setProperty("--h", (q.get("h") || 700) + "px");
+  c.dataset.model = q.get("model") || "mnvr";
+  for (const k of ["explode", "yaw", "pitch", "progress"]) if (q.get(k) !== null) c.dataset[k] = q.get(k);
+  await import("../assets/js/scene3d.js");
+</script>
+</body>
+</html>

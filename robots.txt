@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /build/
+
+Sitemap: https://primeedge.in/sitemap.xml

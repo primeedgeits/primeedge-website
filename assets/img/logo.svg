@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 46" role="img" aria-label="Prime Edge">
+  <defs>
+    <linearGradient id="pe-arm" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3cc8ff"/>
+      <stop offset="1" stop-color="#0a8fd6"/>
+    </linearGradient>
+    <clipPath id="pe-arm-clip"><path d="M163 25 179 22.5 161 45.5 147.5 45.5Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#0d5781" stroke-width="3.2" stroke-linejoin="round">
+    <path d="M1.6 35V22.5H22.5a4.5 4.5 0 0 0 4.5-4.5V16a4.5 4.5 0 0 0-4.5-4.5H0"/>
+    <path d="M34.6 35V22.5H55.5a4.5 4.5 0 0 0 4.5-4.5V16a4.5 4.5 0 0 0-4.5-4.5H33M51 22.5 60.5 35"/>
+    <path d="M68.6 9.9V35"/>
+    <path d="M77.6 35V16a4.5 4.5 0 0 1 4.5-4.5H103.5a4.5 4.5 0 0 1 4.5 4.5V35M92.8 11.5V35"/>
+    <path d="M136 11.5H120.1a4.5 4.5 0 0 0-4.5 4.5V29a4.5 4.5 0 0 0 4.5 4.5H136M129 22.5h5"/>
+  </g>
+  <g fill="#a9a3dd">
+    <path opacity=".45" d="M146 1h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".55" d="M152 2.6h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".6" d="M149.6 5.4h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".7" d="M155.6 7h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".7" d="M152.8 9.6h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".8" d="M158.8 11.4h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".85" d="M156.4 14h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".9" d="M162.4 15.6h4.6l2.2 2.4h-4.6z"/>
+    <path opacity=".95" d="M160 18.4h4.6l2.2 2.4h-4.6z"/>
+    <path d="M166 19.8h4.6l2.2 2.4h-4.6z"/>
+    <path d="M171.6 20.4h4.6l2.2 2.4h-4.6z"/>
+  </g>
+  <path d="M163 25 179 22.5 161 45.5 147.5 45.5Z" fill="url(#pe-arm)"/>
+  <g clip-path="url(#pe-arm-clip)" stroke="#e6f6ff" stroke-opacity=".55" stroke-width=".7">
+    <path d="M140 29.6h44M140 33.8h44M140 38h44M140 42.2h44"/>
+    <path d="M168 22 150 46M172.4 22 154.4 46M176.8 22 158.8 46"/>
+  </g>
+  <g fill="none" stroke="#2d7dbd" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M199 10.9H184V34.1H199M184 22.5H196.5"/>
+    <path d="M205 10.9V34.1H212.5a11.6 11.6 0 0 0 0-23.2Z"/>
+    <path d="M246.7 14.3A11.6 11.6 0 1 0 250.1 22.5H240.5"/>
+    <path d="M272 10.9H257V34.1H272M257 22.5H269.5"/>
+  </g>
+</svg>
