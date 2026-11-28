@@ -26,7 +26,7 @@ PHONE = "+91 44 4276 9950"
 PHONE_LINK = "+914442769950"
 EMAIL = "info@primeedge.in"
 ADDRESS = "No. 36, 4th Floor, GRR Business Centre, Vaidhyaraman Street, T. Nagar, Chennai – 600 017"
-VERSION = "1"                                # bump to make browsers fetch new CSS/JS
+VERSION = "3"                                # bump to make browsers fetch new CSS/JS
 
 # --------------------------------------------------------------------------- icons
 ICONS = {
@@ -117,184 +117,142 @@ def icon(name: str, extra: str = "") -> str:
 
 
 # --------------------------------------------------------------------------- logo
-DASHES = [
-    (.45, "M146 1h4.6l2.2 2.4h-4.6z"), (.55, "M152 2.6h4.6l2.2 2.4h-4.6z"), (.6, "M149.6 5.4h4.6l2.2 2.4h-4.6z"),
-    (.7, "M155.6 7h4.6l2.2 2.4h-4.6z"), (.7, "M152.8 9.6h4.6l2.2 2.4h-4.6z"), (.8, "M158.8 11.4h4.6l2.2 2.4h-4.6z"),
-    (.85, "M156.4 14h4.6l2.2 2.4h-4.6z"), (.9, "M162.4 15.6h4.6l2.2 2.4h-4.6z"), (.95, "M160 18.4h4.6l2.2 2.4h-4.6z"),
-    (1, "M166 19.8h4.6l2.2 2.4h-4.6z"), (1, "M171.6 20.4h4.6l2.2 2.4h-4.6z"),
-]
-ARM = "M163 25 179 22.5 161 45.5 147.5 45.5Z"
-PRIME_PATHS = [
-    "M1.6 35V22.5H22.5a4.5 4.5 0 0 0 4.5-4.5V16a4.5 4.5 0 0 0-4.5-4.5H0",
-    "M34.6 35V22.5H55.5a4.5 4.5 0 0 0 4.5-4.5V16a4.5 4.5 0 0 0-4.5-4.5H33M51 22.5 60.5 35",
-    "M68.6 9.9V35",
-    "M77.6 35V16a4.5 4.5 0 0 1 4.5-4.5H103.5a4.5 4.5 0 0 1 4.5 4.5V35M92.8 11.5V35",
-    "M136 11.5H120.1a4.5 4.5 0 0 0-4.5 4.5V29a4.5 4.5 0 0 0 4.5 4.5H136M129 22.5h5",
-]
-EDGE_PATHS = [
-    "M199 10.9H184V34.1H199M184 22.5H196.5",
-    "M205 10.9V34.1H212.5a11.6 11.6 0 0 0 0-23.2Z",
-    "M246.7 14.3A11.6 11.6 0 1 0 250.1 22.5H240.5",
-    "M272 10.9H257V34.1H272M257 22.5H269.5",
-]
-
-
-def mark_defs(uid: str) -> str:
-    return (f'<defs><linearGradient id="arm-{uid}" x1="0" y1="0" x2=".4" y2="1">'
-            f'<stop offset="0" stop-color="#3cc8ff"/><stop offset="1" stop-color="#0a8fd6"/></linearGradient>'
-            f'<clipPath id="clip-{uid}"><path d="{ARM}"/></clipPath></defs>')
-
-
-def mark_body(uid: str, loader: bool = False) -> str:
-    dashes = "".join(
-        (f'<path class="d" style="--o:{o};--i:{i}" d="{d}"/>' if loader else f'<path class="lg-dash" opacity="{o}" d="{d}"/>')
-        for i, (o, d) in enumerate(DASHES))
-    arm_cls = ' class="arm"' if loader else ""
-    return (f'<g fill="#a9a3dd">{dashes}</g>'
-            f'<g{arm_cls}><path d="{ARM}" fill="url(#arm-{uid})"/>'
-            f'<g clip-path="url(#clip-{uid})" stroke="#e6f6ff" stroke-opacity=".55" stroke-width=".7">'
-            f'<path d="M140 29.6h44M140 33.8h44M140 38h44M140 42.2h44"/>'
-            f'<path d="M168 22 150 46M172.4 22 154.4 46M176.8 22 158.8 46"/></g></g>')
-
-
-def logo(uid: str, cls: str = "logo") -> str:
-    prime = "".join(f'<path d="{d}"/>' for d in PRIME_PATHS)
-    edge = "".join(f'<path d="{d}"/>' for d in EDGE_PATHS)
-    return (f'<svg class="{cls}" viewBox="0 0 274 46" role="img" aria-label="Prime Edge">{mark_defs(uid)}'
-            f'<g class="lg-prime" fill="none" stroke-width="3.2" stroke-linejoin="round">{prime}</g>'
-            f'{mark_body(uid)}'
-            f'<g class="lg-edge" fill="none" stroke-width="1.8" stroke-linejoin="round">{edge}</g></svg>')
-
-
-def loader_mark(uid: str) -> str:
-    return (f'<svg class="loader__mark" viewBox="143 -1 38 48" aria-hidden="true">{mark_defs(uid)}{mark_body(uid, loader=True)}</svg>')
-
-
-def loader_word() -> str:
-    prime = "".join(f'<path d="{d}"/>' for d in PRIME_PATHS)
-    edge = "".join(f'<path d="{d}"/>' for d in EDGE_PATHS)
-    return ('<svg class="loader__word" viewBox="-1 0 235 46" aria-hidden="true">'
-            f'<g fill="none" stroke="#e9f3ff" stroke-width="3.2" stroke-linejoin="round">{prime}</g>'
-            f'<g fill="none" stroke="#43b6f0" stroke-width="1.8" stroke-linejoin="round" transform="translate(-40 0)">{edge}</g></svg>')
+# The brand logo is the supplied artwork. logo-light.png is the same artwork with
+# PRIME/EDGE lifted to light tones for the dark theme (logo.png is the original).
+def logo(cls: str = "logo", eager: bool = False) -> str:
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img class="{cls}" src="assets/img/logo-light.png?v={VERSION}" alt="Prime Edge" '
+            f'width="250" height="80" decoding="async" {load}>')
 
 
 # --------------------------------------------------------------------------- shared parts
 NAV = [
     ("home", "index.html", "Home"),
     ("about", "about.html", "About"),
-    ("solutions", "solutions.html", "Solutions"),
     ("products", None, "Products"),
+    ("solutions", None, "Solutions"),
     ("contact", "contact.html", "Contact"),
 ]
 PRODUCTS = [
     ("avls", "avls.html", "dashboard", "AVLS Platform", "Fleet command &amp; control software", ""),
     ("mnvr", "mnvr.html", "server", "MNVR On-board Unit", "Video, tracking &amp; vehicle health", ""),
-    ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° camera — our latest innovations", "new"),
+    ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° surround view", "new"),
+]
+SOLUTIONS = [
+    ("smart-city", "city", "Smart City &amp; ITMS"),
+    ("oem", "factory", "Bus manufacturers"),
+    ("public-transport", "bus", "Public transport"),
+    ("school", "school", "School transport"),
+    ("fleet", "truck", "Fleet &amp; logistics"),
+    ("surveillance", "video", "Surveillance"),
 ]
 
 
 def header(active: str) -> str:
     chev = icon("chev", ' class="chev"')
-    chev_sm = icon("chev-right", ' width="18" height="18"')
-    chev_md = icon("chev-right", ' width="20" height="20"')
+    arrow = icon("arrow")
     items = []
     for key, href, label in NAV:
         if key == "products":
             cur = " is-current" if active in ("avls", "mnvr", "vision") else ""
-            dd = []
-            for pkey, phref, ic, title, desc, flag in PRODUCTS:
-                wide = " dd-item--wide" if flag == "new" else ""
-                tag = ' <span class="tag tag--new">New</span>' if flag == "new" else ""
-                aria = ' aria-current="page"' if pkey == active else ""
-                dd.append(f'<a class="dd-item{wide}" href="{phref}"{aria}><span class="dd-icon">{icon(ic)}</span>'
-                          f'<div><strong>{title}{tag}</strong><small>{desc}</small></div></a>')
-            dd_html = "".join(dd)
-            items.append(f'<li class="nav__item nav__item--dd{cur}"><button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-products">'
-                         f'Products {chev}</button><div class="dropdown" id="dd-products">{dd_html}</div></li>')
+            cards = "".join(
+                f'<a class="mega__item" href="{h}"{" aria-current=page" if k == active else ""}>'
+                f'<span class="mega__icon">{icon(ic)}</span><span><strong>{t}'
+                f'{" <em class=tag-new>New</em>" if flag else ""}</strong><small>{d}</small></span></a>'
+                for k, h, ic, t, d, flag in PRODUCTS)
+            items.append(
+                f'<li class="nav__item has-menu{cur}"><button class="nav__link" type="button" aria-expanded="false">'
+                f'Products {chev}</button><div class="mega glass"><div class="mega__grid">{cards}</div>'
+                f'<a class="mega__foot" href="index.html#products">See the whole ecosystem {arrow}</a></div></li>')
+        elif key == "solutions":
+            cur = " is-current" if active == "solutions" else ""
+            links = "".join(
+                f'<a class="mega__item mega__item--sm" href="solutions.html#{a}"><span class="mega__icon">{icon(ic)}</span>'
+                f'<span><strong>{t}</strong></span></a>' for a, ic, t in SOLUTIONS)
+            items.append(
+                f'<li class="nav__item has-menu{cur}"><button class="nav__link" type="button" aria-expanded="false">'
+                f'Solutions {chev}</button><div class="mega mega--sm glass"><div class="mega__grid mega__grid--2">{links}</div>'
+                f'<a class="mega__foot" href="solutions.html">All solutions {arrow}</a></div></li>')
         else:
             aria = ' aria-current="page"' if key == active else ""
             items.append(f'<li class="nav__item"><a class="nav__link" href="{href}"{aria}>{label}</a></li>')
+
     drawer = []
     for key, href, label in NAV:
         if key == "products":
-            drawer.append('<p class="drawer__label">Products</p><div class="drawer__sub">')
-            for pkey, phref, ic, title, desc, flag in PRODUCTS:
-                aria = ' aria-current="page"' if pkey == active else ""
-                drawer.append(f'<a href="{phref}"{aria}>{title}{chev_sm}</a>')
-            drawer.append("</div>")
+            drawer.append('<p class="drawer__label">Products</p>')
+            drawer += [f'<a href="{h}">{icon(ic)}{t}</a>' for _, h, ic, t, _, _ in PRODUCTS]
+        elif key == "solutions":
+            drawer.append('<p class="drawer__label">Solutions</p>')
+            drawer += [f'<a href="solutions.html#{a}">{icon(ic)}{t}</a>' for a, ic, t in SOLUTIONS]
         else:
-            aria = ' aria-current="page"' if key == active else ""
-            drawer.append(f'<a href="{href}"{aria}>{label}{chev_md}</a>')
-    items_html = "".join(items)
-    drawer_html = "".join(drawer)
+            drawer.append(f'<a class="drawer__main" href="{href}">{label}</a>')
     return f"""<a class="skip-link" href="#main">Skip to content</a>
-<div class="loader" role="status" aria-live="polite">
-  <div class="loader__inner">
-    <div class="loader__ring">{loader_mark("ld")}</div>
-    {loader_word()}
-    <div class="loader__bar"><span></span></div>
-    <span class="sr-only">Loading Prime Edge</span>
+<div class="ambient" aria-hidden="true"><span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span><div class="ambient__grid"></div></div>
+<div class="topbar">
+  <div class="container topbar__in">
+    <span>{icon("pin")} T. Nagar, Chennai</span>
+    <span class="topbar__right"><a href="tel:{PHONE_LINK}">{icon("phone")} {PHONE}</a><a href="mailto:{EMAIL}">{icon("mail")} {EMAIL}</a></span>
   </div>
 </div>
-<div class="page-veil" aria-hidden="true"><div class="loader__ring">{loader_mark("pv")}</div></div>
-<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html" aria-label="Prime Edge — home">{logo("hd")}</a>
-    <nav aria-label="Main"><ul class="nav__links">{items_html}</ul></nav>
-    <div class="nav__cta">
-      <a class="btn btn--primary btn--sm" href="contact.html">Talk to us {icon("arrow")}</a>
-      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  <div class="container">
+    <div class="nav glass">
+      <a class="brand" href="index.html" aria-label="Prime Edge — home">{logo(eager=True)}</a>
+      <nav aria-label="Main"><ul class="nav__links">{"".join(items)}</ul></nav>
+      <div class="nav__cta">
+        <a class="btn btn--primary btn--sm shine" href="contact.html">Get a demo {arrow}</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+      </div>
     </div>
   </div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true">
-  {drawer_html}
-  <a class="btn btn--primary" href="contact.html">Talk to us {icon("arrow")}</a>
-  <p class="drawer__contact">Call <a href="tel:{PHONE_LINK}">{PHONE}</a><br>or write to <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<div class="drawer glass" id="drawer" hidden>
+  {"".join(drawer)}
+  <a class="btn btn--primary shine" href="contact.html">Get a demo {arrow}</a>
 </div>"""
 
 
 def footer() -> str:
+    prods = "".join(f'<li><a href="{h}">{t}</a></li>' for _, h, _, t, _, _ in PRODUCTS)
+    sols = "".join(f'<li><a href="solutions.html#{a}">{t}</a></li>' for a, _, t in SOLUTIONS)
     return f"""<footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
   <div class="container">
+    <div class="footer-cta glass glass--dark">
+      <div>
+        <p class="eyebrow eyebrow--light">Let's build it together</p>
+        <h2>Ready to make every journey smarter?</h2>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary shine" href="contact.html">Talk to our team {icon("arrow")}</a>
+        <a class="btn btn--glass" href="tel:{PHONE_LINK}">{icon("phone")} {PHONE}</a>
+      </div>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        {logo("ft")}
+        {logo()}
         <p>Your one-stop telematics partner for end-to-end transportation solutions — from the device in the vehicle to the command centre.</p>
+        <p class="footer-made">{icon("pin")} Designed &amp; engineered in Chennai, India</p>
       </div>
-      <div class="footer-col">
-        <h4>Products</h4>
-        <ul>
-          <li><a href="avls.html">AVLS Platform</a></li>
-          <li><a href="mnvr.html">MNVR On-board Unit</a></li>
-          <li><a href="vision.html#adas">ADAS Camera</a></li>
-          <li><a href="vision.html#dms">Driver Monitoring (DMS)</a></li>
-          <li><a href="vision.html#surround">360° Surround View</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about.html">About us</a></li>
-          <li><a href="solutions.html">Solutions</a></li>
-          <li><a href="about.html#careers">Careers</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Reach us</h4>
-        <address>{ADDRESS}<br><a href="tel:{PHONE_LINK}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></address>
+      <div class="footer-col"><h4>Products</h4><ul>{prods}<li><a href="vision.html#adas">ADAS camera</a></li><li><a href="vision.html#dms">Driver monitoring</a></li></ul></div>
+      <div class="footer-col"><h4>Solutions</h4><ul>{sols}</ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#advantage">Why Prime Edge</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col footer-col--contact"><h4>Reach us</h4>
+        <address>
+          <p>{icon("pin")}<span>{ADDRESS}</span></p>
+          <p>{icon("phone")}<a href="tel:{PHONE_LINK}">{PHONE}</a></p>
+          <p>{icon("mail")}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        </address>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> {COMPANY}. All rights reserved.</span>
-      <span>Designed &amp; engineered in Chennai, India</span>
+      <span><a href="sitemap.xml">Sitemap</a></span>
     </div>
   </div>
-  <div class="footer-word" aria-hidden="true">PRIME EDGE</div>
 </footer>
-<button class="to-top" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23"/></svg>{icon("arrow-up")}</button>"""
+<button class="to-top glass" type="button" aria-label="Back to top">{icon("arrow-up")}</button>"""
 
 
 def org_jsonld() -> str:
@@ -303,7 +261,7 @@ def org_jsonld() -> str:
         "@type": "Organization",
         "name": COMPANY,
         "url": SITE_URL,
-        "logo": SITE_URL + "assets/img/logo.svg",
+        "logo": SITE_URL + "assets/img/logo.png",
         "email": EMAIL,
         "telephone": PHONE,
         "address": {
@@ -323,11 +281,7 @@ def page(meta: dict, body: str) -> str:
     desc = meta["description"]
     slug = meta["slug"]
     url = SITE_URL + ("" if slug == "index" else f"{slug}.html")
-    scripts = meta.get("scripts", "").split()
-    nl = "\n"
-    module = f'{nl}<script type="module" src="assets/js/scene3d.js?v={VERSION}"></script>' if "scene3d" in scripts else ""
-    preload = f'{nl}<link rel="modulepreload" href="assets/vendor/three/three.module.min.js">' if "scene3d" in scripts else ""
-    robots = f'{nl}<meta name="robots" content="noindex">' if meta.get("noindex") else ""
+    robots = '\n<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     return f"""<!doctype html>
 <!-- Generated by build/build.py from build/pages/{slug}.html — edit that file, then run: python3 build/build.py -->
 <html lang="en" class="no-js">
@@ -337,7 +291,7 @@ def page(meta: dict, body: str) -> str:
 <title>{title}</title>
 <meta name="description" content="{desc}">{robots}
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#050b16">
+<meta name="theme-color" content="#050d18">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prime Edge">
 <meta property="og:title" content="{title}">
@@ -350,19 +304,18 @@ def page(meta: dict, body: str) -> str:
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v={VERSION}">{preload}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v={VERSION}">
 <script>document.documentElement.classList.replace("no-js","js");</script>
-<noscript><style>.loader,.page-veil{{display:none!important}}body.is-locked{{overflow:auto!important}}</style></noscript>
 {org_jsonld()}
 </head>
-<body class="is-locked">
+<body class="page-{slug}">
 {header(meta.get("nav", ""))}
 <main id="main">
 {body}
 </main>
 {footer()}
-<script src="assets/js/main.js?v={VERSION}" defer></script>{module}
+<script src="assets/js/main.js?v={VERSION}" defer></script>
 </body>
 </html>
 """
@@ -376,7 +329,7 @@ REDIRECTS = {
     "our-philosophy.html": "about.html",
     "our-team.html": "about.html",
     "services.html": "about.html",
-    "prime-edge-advantage.html": "about.html",
+    "prime-edge-advantage.html": "about.html#advantage",
     "clients.html": "about.html",
     "careers.html": "about.html#careers",
     "consultation.html": "contact.html",
@@ -409,8 +362,8 @@ def redirect_page(target: str) -> str:
 <link rel="canonical" href="{url}">
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace("{target}");</script>
-</head><body style="background:#050b16;color:#eaf2fc;font-family:system-ui,sans-serif;padding:40px">
-<p>This page has moved to <a style="color:#43caff" href="{target}">{target}</a>.</p>
+</head><body style="background:#050d18;color:#e6eef7;font-family:system-ui,sans-serif;padding:40px">
+<p>This page has moved to <a style="color:#36b0eb" href="{target}">{target}</a>.</p>
 </body></html>
 """
 
@@ -421,9 +374,7 @@ TOKEN = re.compile(r"\{\{\s*(icon|logo):([\w-]+)\s*\}\}")
 def render_tokens(text: str) -> str:
     def sub(m):
         kind, name = m.group(1), m.group(2)
-        if kind == "icon":
-            return icon(name)
-        return logo(name)
+        return icon(name) if kind == "icon" else logo()
     return TOKEN.sub(sub, text)
 
 
@@ -450,7 +401,6 @@ def main():
         built.append(out.name)
     for old, target in REDIRECTS.items():
         (ROOT / old).write_text(redirect_page(target), encoding="utf-8")
-    # sitemap
     urls = [SITE_URL + ("" if n == "index.html" else n) for n in built if n != "404.html"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{u}</loc></url>" for u in urls]

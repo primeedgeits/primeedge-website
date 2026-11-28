@@ -3,69 +3,61 @@ title: Contact Prime Edge — Talk to our team in Chennai
 description: Contact Prime Edge Info Solutions in T. Nagar, Chennai for fleet management, on-board video, ADAS, driver monitoring and smart city transport solutions.
 nav: contact
 -->
-<section class="page-hero" style="padding-bottom:40px">
-  <div class="bg-grid"></div>
-  <span class="blob blob--a"></span><span class="blob blob--b"></span>
+<section class="page-hero page-hero--center" style="padding-bottom:40px">
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a>{{icon:chev-right}}<span>Contact</span></nav>
-    <p class="eyebrow" data-reveal>Contact</p>
-    <h1 class="h1 split-words">Let's talk about <span class="grad-text">your next journey</span></h1>
-    <p class="lead" data-reveal style="--d:.3s">Tell us about your fleet, your city or your vehicle programme. Our team will get back to you shortly.</p>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Contact</span></nav>
+    <p class="eyebrow center" data-reveal>Contact</p>
+    <h1 class="h1" data-reveal style="--d:.08s">Let's talk about <span class="grad-text">your next journey</span></h1>
+    <p class="lead" data-reveal style="--d:.16s">Tell us about your fleet, your city or your vehicle programme. Our team will get back to you shortly.</p>
   </div>
 </section>
 
-<section class="section" style="padding-top:20px">
+<section class="section" style="padding-top:0">
   <div class="container contact-grid">
-    <div data-reveal="left">
-      <div class="info-list">
-        <div class="info"><div class="icon-badge">{{icon:pin}}</div><div><small>Visit us</small><b>No. 36, 4th Floor, GRR Business Centre,<br>Vaidhyaraman Street, T. Nagar, Chennai – 600 017</b></div></div>
-        <div class="info"><div class="icon-badge">{{icon:phone}}</div><div><small>Call us</small><a href="tel:+914442769950">+91 44 4276 9950</a></div></div>
-        <div class="info"><div class="icon-badge">{{icon:mail}}</div><div><small>Write to us</small><a href="mailto:info@primeedge.in">info@primeedge.in</a></div></div>
-      </div>
-      <div class="map">
+    <div class="grid" style="gap:16px" data-stagger=".08">
+      <div class="info-card glass spot"><span class="icon-badge">{{icon:pin}}</span><div><h3>Visit us</h3><p>No. 36, 4th Floor, GRR Business Centre,<br>Vaidhyaraman Street, T. Nagar, Chennai – 600 017</p></div></div>
+      <div class="info-card glass spot"><span class="icon-badge">{{icon:phone}}</span><div><h3>Call us</h3><a href="tel:+914442769950">+91 44 4276 9950</a></div></div>
+      <div class="info-card glass spot"><span class="icon-badge">{{icon:mail}}</span><div><h3>Write to us</h3><a href="mailto:info@primeedge.in">info@primeedge.in</a></div></div>
+      <div class="map glass">
         <iframe title="Map showing the Prime Edge office in T. Nagar, Chennai" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=GRR%20Business%20Centre%2C%20Vaidhyaraman%20Street%2C%20T.%20Nagar%2C%20Chennai%20600017&amp;z=16&amp;output=embed"></iframe>
       </div>
     </div>
 
-    <form class="form" id="contact-form" action="mailto:info@primeedge.in" method="post" enctype="text/plain" data-mailto="info@primeedge.in" data-reveal="right">
-      <h2 class="h3" style="margin-bottom:6px">Send us a message</h2>
-      <p class="muted" style="font-size:15px;margin-bottom:24px">Fields marked * are required.</p>
-      <div class="form__row">
-        <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="f-company">Company / organisation</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
-      </div>
-      <div class="form__row">
+    <form class="form glass" id="enquiry" data-to="info@primeedge.in" data-reveal novalidate>
+      <h2>Send us a message</h2>
+      <p class="muted">Fields marked * are required.</p>
+      <div class="form__grid">
+        <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Company / organisation</label><input id="f-company" name="company" autocomplete="organization"></div>
         <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field--full"><label for="f-topic">I'm interested in</label>
+          <select id="f-topic" name="topic">
+            <option>General enquiry</option>
+            <option>AVLS fleet platform</option>
+            <option>MNVR on-board unit</option>
+            <option>ADAS camera</option>
+            <option>Driver monitoring (DMS)</option>
+            <option>360° surround view</option>
+            <option>Factory fitment (bus manufacturer)</option>
+            <option>Smart city / ITMS programme</option>
+            <option>Careers</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required></textarea></div>
       </div>
-      <div class="field">
-        <label for="f-interest">I'm interested in</label>
-        <select id="f-interest" name="interest">
-          <option>General enquiry</option>
-          <option>AVLS fleet platform</option>
-          <option>MNVR on-board unit</option>
-          <option>ADAS camera</option>
-          <option>Driver monitoring (DMS)</option>
-          <option>360° surround view</option>
-          <option>Factory fitment (bus manufacturer)</option>
-          <option>Smart city / ITMS programme</option>
-          <option>Careers</option>
-        </select>
+      <div class="form__foot">
+        <button class="btn btn--primary shine" type="submit">{{icon:send}} Send message</button>
+        <small>This opens your e-mail app with the message ready to send to info@primeedge.in.</small>
       </div>
-      <div class="field"><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required placeholder="Tell us about your fleet size, vehicles and what you'd like to achieve."></textarea></div>
-      <button class="btn btn--primary" type="submit">{{icon:send}} Send message</button>
-      <p class="form__note">This opens your e-mail app with the message ready to send to info@primeedge.in.</p>
-      <p class="form__status" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="container">
-    <div class="grid grid-3" data-stagger=".1">
-      <a class="card" href="avls.html" data-reveal data-tilt><div class="icon-badge">{{icon:dashboard}}</div><h3>AVLS Platform</h3><p>Fleet command and control software.</p><span class="link-arrow">Learn more {{icon:arrow}}</span></a>
-      <a class="card" href="mnvr.html" data-reveal data-tilt><div class="icon-badge">{{icon:server}}</div><h3>MNVR</h3><p>Video, tracking and vehicle health in one unit.</p><span class="link-arrow">Learn more {{icon:arrow}}</span></a>
-      <a class="card" href="vision.html" data-reveal data-tilt><div class="icon-badge">{{icon:eye}}</div><h3>Vision Safety Suite</h3><p>ADAS, driver monitoring and 360° view.</p><span class="link-arrow">Learn more {{icon:arrow}}</span></a>
-    </div>
+<section class="section section--tight" style="padding-top:0">
+  <div class="container grid grid-3" data-stagger=".08">
+    <a class="card glass spot shine card--link" href="avls.html"><span class="icon-badge icon-badge--soft">{{icon:dashboard}}</span><h3>AVLS Platform</h3><p>Fleet command and control software.</p><span class="link-arrow" style="margin-top:14px">Learn more {{icon:arrow}}</span></a>
+    <a class="card glass spot shine card--link" href="mnvr.html"><span class="icon-badge icon-badge--soft">{{icon:server}}</span><h3>MNVR</h3><p>Video, tracking and vehicle health in one unit.</p><span class="link-arrow" style="margin-top:14px">Learn more {{icon:arrow}}</span></a>
+    <a class="card glass spot shine card--link" href="vision.html"><span class="icon-badge icon-badge--soft">{{icon:eye}}</span><h3>Vision Safety Suite</h3><p>ADAS, driver monitoring and 360° view.</p><span class="link-arrow" style="margin-top:14px">Learn more {{icon:arrow}}</span></a>
   </div>
 </section>

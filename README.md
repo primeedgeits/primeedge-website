@@ -31,12 +31,14 @@ Inside page sources, `{{icon:name}}` inserts an icon from the `ICONS` list in `b
 
 After changing CSS or JS, raise `VERSION` in `build/build.py` and rebuild, so visitors' browsers fetch the new files.
 
-## How the effects work
+## How the theme works
 
-- **Logo loader:** `.loader` in every page. It shows the animated logo mark while the page loads: about 1.5 s on the first visit, 0.35 s after that.
-- **Page transitions, reveal-on-scroll, ripple, card tilt, counters, menu:** `assets/js/main.js`.
-- **3D products:** `assets/js/scene3d.js`, using a local copy of three.js in `assets/vendor/three/`. Any `<canvas data-model="mnvr|dms|adas|bus" data-mode="hero|stage|spin">` becomes a live 3D view. In a `.stage` section, the product separates into its parts as the visitor scrolls. If a browser has no WebGL, the static image in `.webgl-fallback` is shown instead.
+- **Look:** "tech glass". A light canvas with slowly drifting colour glows and a faint grid (`.ambient`), frosted-glass surfaces (`.glass`, and `.glass--dark` on the navy `.section--dark` bands). Colours come from the logo and are set as variables at the top of `assets/css/style.css`.
+- **Shine:** `.shine` adds a diagonal light sweep. It loops on buttons and plays once when a card is hovered. `.spot` adds a soft highlight that follows the cursor on glass cards.
+- **Logo:** `assets/img/logo.png` (the supplied artwork, transparent background). On the dark footer it sits on a white chip.
+- **Menus, mobile drawer, reveal-on-scroll, count-up numbers, tabs and the contact form:** `assets/js/main.js` (no libraries).
 - Visitors who turn on "reduce motion" in their system settings get a still version.
+- `assets/js/scene3d.js` and `assets/vendor/three/` are no longer used by the pages. They are kept only for `tools/render.html`, which regenerates the product images.
 
 ### Product images
 
@@ -55,7 +57,7 @@ python3 -m http.server 8000
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. Use a local server rather than double-clicking the file, because the 3D views are JavaScript modules and browsers block those on `file://`.
+Then open <http://localhost:8000>. You can also open `index.html` directly in a browser.
 
 ## Publish on GitHub Pages
 
@@ -98,3 +100,9 @@ GitHub Pages can't run server code, so the form opens the visitor's e-mail app w
 ## Credits
 
 three.js (MIT licence) is included in `assets/vendor/three/`. Fonts are Sora, Manrope and JetBrains Mono from Google Fonts.
+
+### Photos and screenshots
+
+- `assets/img/photos/` are free stock photos from Unsplash (Unsplash License, commercial use allowed): night bus by Kovács Aladár, highway light trails by Markus Spiske, city light trails by Benjamin Chambon, bus driver by Marjan Blan, bus terminal by Alfandri Fitrahadi.
+- `assets/img/screens/` are AVLS screenshots from the product deck. Vehicle numbers, registration plates, IMEIs and the signed-in user are blurred. Blur any new screenshot the same way before adding it.
+- `assets/img/logo-light.png` is the supplied logo with PRIME and EDGE lifted to light colours for the dark theme. `assets/img/logo.png` is the original.
