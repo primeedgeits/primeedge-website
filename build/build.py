@@ -136,7 +136,9 @@ NAV = [
 PRODUCTS = [
     ("avls", "avls.html", "dashboard", "AVLS Platform", "100 modules: tracking, video, crew &amp; revenue", ""),
     ("mnvr", "mnvr.html", "server", "MNVR On-board Unit", "Video, tracking &amp; vehicle health", ""),
-    ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° surround view", "new"),
+    ("adas", "adas.html", "car", "ADAS Camera", "Forward collision &amp; lane warnings", "new"),
+    ("dms", "dms.html", "user", "Driver Monitoring (DMS)", "Drowsiness &amp; distraction alerts", "new"),
+    ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° surround view", ""),
 ]
 SOLUTIONS = [
     ("smart-city", "city", "Smart City &amp; ITMS"),
@@ -154,7 +156,7 @@ def header(active: str) -> str:
     items = []
     for key, href, label in NAV:
         if key == "products":
-            cur = " is-current" if active in ("avls", "mnvr", "vision") else ""
+            cur = " is-current" if active in ("avls", "mnvr", "adas", "dms", "vision") else ""
             cards = "".join(
                 f'<a class="mega__item" href="{h}"{" aria-current=page" if k == active else ""}>'
                 f'<span class="mega__icon">{icon(ic)}</span><span><strong>{t}'
@@ -235,7 +237,7 @@ def footer() -> str:
         <p>Your one-stop telematics partner for end-to-end transportation solutions — from the device in the vehicle to the command centre.</p>
         <p class="footer-made">{icon("pin")} Designed &amp; engineered in Chennai, India</p>
       </div>
-      <div class="footer-col"><h4>Products</h4><ul>{prods}<li><a href="vision.html#adas">ADAS camera</a></li><li><a href="vision.html#dms">Driver monitoring</a></li></ul></div>
+      <div class="footer-col"><h4>Products</h4><ul>{prods}</ul></div>
       <div class="footer-col"><h4>Solutions</h4><ul>{sols}</ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#advantage">Why Prime Edge</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="footer-col footer-col--contact"><h4>Reach us</h4>
