@@ -26,7 +26,7 @@ PHONE = "+91 44 4276 9950"
 PHONE_LINK = "+914442769950"
 EMAIL = "info@primeedge.in"
 ADDRESS = "No. 36, 4th Floor, GRR Business Centre, Vaidhyaraman Street, T. Nagar, Chennai – 600 017"
-VERSION = "3"                                # bump to make browsers fetch new CSS/JS
+VERSION = "4"                                # bump to make browsers fetch new CSS/JS
 
 # --------------------------------------------------------------------------- icons
 ICONS = {
