@@ -1,6 +1,6 @@
 <!--
 title: AVLS — Fleet Management & Vehicle Tracking Platform | Prime Edge
-description: AVLS by Prime Edge is a fleet command platform for live vehicle tracking, video, alerts, route management, driver behaviour, vehicle health and reports.
+description: AVLS by Prime Edge: 100 modules for live tracking, video, crew, maintenance, ticketing, revenue, PIS and passenger services, in one fleet command platform.
 nav: avls
 -->
 <section class="page-hero">
@@ -12,7 +12,7 @@ nav: avls
       <p class="lead" data-reveal style="--d:.16s">AVLS is the command platform behind every Prime Edge installation. It brings live location, video, alerts and vehicle health from your on-board units together, so your team can see, decide and act faster.</p>
       <div class="btn-row" data-reveal style="--d:.24s">
         <a class="btn btn--primary shine" href="contact.html">Request a demo {{icon:arrow}}</a>
-        <a class="btn btn--glass" href="#features">See features</a>
+        <a class="btn btn--glass" href="#modules">See all modules</a>
       </div>
     </div>
     <div data-reveal style="--d:.15s">
@@ -21,31 +21,33 @@ nav: avls
   </div>
 </section>
 
-<section class="section" id="features" style="padding-top:20px">
+<section class="section--tight" style="padding-top:0">
   <div class="container">
-    <div class="section-head center" data-reveal>
-      <p class="eyebrow">Features</p>
-      <h2 class="h2">Everything you need to run <span class="grad-text">a smarter fleet</span></h2>
-      <p class="lead">Simple enough for daily operations, powerful enough for city-scale networks.</p>
-    </div>
-    <div class="grid grid-4" data-stagger=".05">
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:pin}}</span><h3>Live tracking</h3><p>Every vehicle on a live map, with trip history and playback.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:video}}</span><h3>Video on demand</h3><p>View live cameras or pull recorded clips by time and place.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:bell}}</span><h3>Smart alerts</h3><p>Instant notifications for panic, speeding, tampering and more.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:route}}</span><h3>Routes &amp; schedules</h3><p>Plan routes, track stops and measure schedule adherence.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:map}}</span><h3>Geofencing</h3><p>Draw zones for depots, schools or no-go areas and get alerted.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:user}}</span><h3>Driver behaviour</h3><p>Scores and trends that make coaching fair and focused.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:activity}}</span><h3>Vehicle health</h3><p>Diagnostics and service reminders that prevent breakdowns.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:chart}}</span><h3>Reports &amp; analytics</h3><p>Ready-made and custom reports, scheduled to your inbox.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:lock}}</span><h3>Role-based access</h3><p>The right data for each team, with a full audit trail.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:mobile}}</span><h3>Mobile apps</h3><p>Fleet status and alerts in your pocket, wherever you are.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:puzzle}}</span><h3>Open integrations</h3><p>Connect command centres, passenger information and enterprise systems.</p></div>
-      <div class="card glass spot shine"><span class="icon-badge">{{icon:shield}}</span><h3>Secure &amp; scalable</h3><p>Built to grow from a handful of vehicles to an entire city.</p></div>
+    <div class="stats glass" data-reveal>
+      <div class="stat"><strong>{{avls:total}}</strong><span>Modules across the whole transport operation</span></div>
+      <div class="stat"><strong>{{avls:areas}}</strong><span>Areas, from tracking and video to revenue</span></div>
+      <div class="stat"><strong>~70</strong><span>Ready-made reports, scheduled to your inbox</span></div>
+      <div class="stat"><strong>AIS-140</strong><span>Signed evidence certificates per bus</span></div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section" id="modules">
+  <div class="container">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <p class="eyebrow">What's inside AVLS</p>
+        <h2 class="h2">{{avls:total}} modules. <span class="grad-text">One platform.</span></h2>
+      </div>
+      <p class="lead">Tracking, video, crew, maintenance, ticketing, revenue and passenger services, built on the same live data from every bus. Pick an area to see its modules. Modules marked <b class="mod__tag mod__tag--rev" style="vertical-align:1px">Revenue</b> help you earn more or leak less.</p>
+    </div>
+    <div data-reveal>
+{{avls:modules}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
   <div class="container">
     <div class="section-head center" data-reveal>
       <p class="eyebrow">Built for every team</p>
@@ -90,20 +92,6 @@ nav: avls
       <div class="flow__step card glass spot shine"><span class="icon-badge">{{icon:wifi}}</span><span class="num">02</span><h3>Connect</h3><p>Data is sent securely over mobile networks in real time.</p></div>
       <div class="flow__step card glass spot shine"><span class="icon-badge">{{icon:cpu}}</span><span class="num">03</span><h3>Process</h3><p>AVLS turns raw data into events, alerts and insights.</p></div>
       <div class="flow__step card glass spot shine"><span class="icon-badge">{{icon:users}}</span><span class="num">04</span><h3>Act</h3><p>Your teams see it on web and mobile and take action.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="container">
-    <div class="section-head center" data-reveal>
-      <p class="eyebrow">Inside AVLS</p>
-      <h2 class="h2">Real screens <span class="grad-text">from a live fleet</span></h2>
-      <p class="lead">Video management with every camera on the bus, and a report library covering location, trips, idling, health and more.</p>
-    </div>
-    <div class="grid grid-2" data-stagger=".1">
-      <figure class="screen" style="margin:0"><div class="screen__bar"><i></i><i></i><i></i><span>avls · video management</span></div><img src="assets/img/screens/video-wall.webp" alt="AVLS video management showing five live cameras from one bus" width="1920" height="994" loading="lazy"></figure>
-      <figure class="screen" style="margin:0"><div class="screen__bar"><i></i><i></i><i></i><span>avls · reports</span></div><img src="assets/img/screens/reports.webp" alt="AVLS report library with location, trip, idling and health reports" width="1920" height="994" loading="lazy"></figure>
     </div>
   </div>
 </section>

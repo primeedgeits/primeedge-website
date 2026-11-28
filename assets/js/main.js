@@ -96,19 +96,27 @@
   /* Tabs */
   $$("[data-tabs]").forEach((root) => {
     const btns = $$('[role="tab"]', root);
-    const select = (b) => btns.forEach((x) => {
-      const on = x === b;
-      x.setAttribute("aria-selected", String(on));
-      x.tabIndex = on ? 0 : -1;
-      $("#" + x.getAttribute("aria-controls")).hidden = !on;
-    });
+    const select = (b, user) => {
+      btns.forEach((x) => {
+        const on = x === b;
+        x.setAttribute("aria-selected", String(on));
+        x.tabIndex = on ? 0 : -1;
+        $("#" + x.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (!user) return;
+      const list = b.parentElement;
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      const panel = $("#" + b.getAttribute("aria-controls"));
+      const top = panel.getBoundingClientRect().top;
+      if (top < 0) scrollTo({ top: scrollY + top - 160, behavior: reduce ? "auto" : "smooth" });
+    };
     btns.forEach((b, i) => {
-      b.addEventListener("click", () => select(b));
+      b.addEventListener("click", () => select(b, true));
       b.addEventListener("keydown", (e) => {
         const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
         if (!d) return;
         const n = btns[(i + d + btns.length) % btns.length];
-        n.focus(); select(n);
+        n.focus(); select(n, true);
       });
     });
   });

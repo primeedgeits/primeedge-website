@@ -26,7 +26,7 @@ PHONE = "+91 44 4276 9950"
 PHONE_LINK = "+914442769950"
 EMAIL = "info@primeedge.in"
 ADDRESS = "No. 36, 4th Floor, GRR Business Centre, Vaidhyaraman Street, T. Nagar, Chennai – 600 017"
-VERSION = "4"                                # bump to make browsers fetch new CSS/JS
+VERSION = "5"                                # bump to make browsers fetch new CSS/JS
 
 # --------------------------------------------------------------------------- icons
 ICONS = {
@@ -134,7 +134,7 @@ NAV = [
     ("contact", "contact.html", "Contact"),
 ]
 PRODUCTS = [
-    ("avls", "avls.html", "dashboard", "AVLS Platform", "Fleet command &amp; control software", ""),
+    ("avls", "avls.html", "dashboard", "AVLS Platform", "100 modules: tracking, video, crew &amp; revenue", ""),
     ("mnvr", "mnvr.html", "server", "MNVR On-board Unit", "Video, tracking &amp; vehicle health", ""),
     ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° surround view", "new"),
 ]
@@ -321,6 +321,67 @@ def page(meta: dict, body: str) -> str:
 """
 
 
+# --------------------------------------------------------------------------- AVLS modules
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import avls_modules  # noqa: E402
+
+
+def _module_card(n: int, mod) -> str:
+    name, summary, points, flags = mod
+    tags = []
+    if "rev" in flags:
+        tags.append('<span class="mod__tag mod__tag--rev">Revenue</span>')
+    if "soon" in flags:
+        tags.append('<span class="mod__tag mod__tag--soon">Coming soon</span>')
+    pts = "".join(f"<li>{x}</li>" for x in points)
+    soon = " mod--soon" if "soon" in flags else ""
+    return (f'<article class="mod glass{soon}"><div class="mod__top"><span class="mod__num">{n:02d}</span>{"".join(tags)}</div>'
+            f'<h4>{name}</h4><p>{summary}</p><ul class="mod__pts">{pts}</ul></article>')
+
+
+def avls_explorer() -> str:
+    n = 0
+    nav, panels = [], []
+    for i, a in enumerate(avls_modules.AREAS):
+        sel = i == 0
+        if "groups" in a:
+            count = sum(len(m) for _, m in a["groups"])
+        else:
+            count = len(a["modules"])
+        ti = "" if sel else ' tabindex="-1"'
+        nav.append(f'<button class="mx__tab" role="tab" id="mt-{a["id"]}" aria-controls="mx-{a["id"]}" '
+                   f'aria-selected="{"true" if sel else "false"}"{ti}>'
+                   f'{icon(a["icon"])}<span>{a["name"]}</span><b>{count}</b></button>')
+        shots = []
+        for key in ("shot", "shot2"):
+            if a.get(key):
+                src, alt = a[key]
+                label = alt.split(":")[0].lower()
+                shots.append(f'<figure class="screen mx__shot"><div class="screen__bar"><i></i><i></i><i></i>'
+                             f'<span>{label}</span></div><img src="assets/img/{src}" alt="{alt}" width="1920" height="994" loading="lazy"></figure>')
+        shot_html = f'<div class="mx__shots mx__shots--{len(shots)}">{"".join(shots)}</div>' if shots else ""
+        body = []
+        if "groups" in a:
+            for gname, mods in a["groups"]:
+                cards = []
+                for mod in mods:
+                    n += 1
+                    cards.append(_module_card(n, mod))
+                body.append(f'<h4 class="mx__group">{gname}<span>{len(mods)}</span></h4><div class="mx__grid">{"".join(cards)}</div>')
+        else:
+            cards = []
+            for mod in a["modules"]:
+                n += 1
+                cards.append(_module_card(n, mod))
+            body.append(f'<div class="mx__grid">{"".join(cards)}</div>')
+        panels.append(f'<div class="mx__panel" role="tabpanel" id="mx-{a["id"]}" aria-labelledby="mt-{a["id"]}"{"" if sel else " hidden"}>'
+                      f'<div class="mx__head"><span class="icon-badge">{icon(a["icon"])}</span><div><h3>{a["name"]} <small>{count} modules</small></h3>'
+                      f'<p>{a["lead"]}</p></div></div>{shot_html}{"".join(body)}</div>')
+    return (f'<div class="mx" data-tabs><div class="mx__nav glass" role="tablist" aria-label="AVLS module areas">{"".join(nav)}</div>'
+            f'<div class="mx__panels">{"".join(panels)}</div></div>')
+
+
 # Pages of the previous primeedge.in site, sent to their new home so old links and
 # search results keep working. GitHub Pages has no server redirects, so each one is
 # a tiny page with an instant meta refresh (search engines treat it as a move).
@@ -368,13 +429,17 @@ def redirect_page(target: str) -> str:
 """
 
 
-TOKEN = re.compile(r"\{\{\s*(icon|logo):([\w-]+)\s*\}\}")
+TOKEN = re.compile(r"\{\{\s*(icon|logo|avls):([\w-]+)\s*\}\}")
 
 
 def render_tokens(text: str) -> str:
     def sub(m):
         kind, name = m.group(1), m.group(2)
-        return icon(name) if kind == "icon" else logo()
+        if kind == "icon":
+            return icon(name)
+        if kind == "avls":
+            return avls_explorer() if name == "modules" else str(avls_modules.counts()[name])
+        return logo()
     return TOKEN.sub(sub, text)
 
 
