@@ -106,3 +106,9 @@ three.js (MIT licence) is included in `assets/vendor/three/`. Fonts are Sora, Ma
 - `assets/img/photos/` are free stock photos from Unsplash (Unsplash License, commercial use allowed): night bus by Kovács Aladár, highway light trails by Markus Spiske, city light trails by Benjamin Chambon, bus driver by Marjan Blan, bus terminal by Alfandri Fitrahadi.
 - `assets/img/screens/` are AVLS screenshots from the product deck. Vehicle numbers, registration plates, IMEIs and the signed-in user are blurred. Blur any new screenshot the same way before adding it.
 - `assets/img/logo-light.png` is the supplied logo with PRIME and EDGE lifted to light colours for the dark theme. `assets/img/logo.png` is the original.
+
+### Product pages
+
+- The 14 ITMS product pages (TPMS, AFC, LED boards and so on) are generated from `build/products.py`: copy, theme colours, the animated illustration (`ANIM`) and the product illustration (`SHOT`). Edit that file and rebuild.
+- **Real product photos:** save a photo as `assets/img/products/<slug>.webp` (for example `assets/img/products/tpms.webp`, transparent or dark background, about 1400 px wide) and rebuild. It replaces the illustration in that page's hero automatically.
+- **New MTC buses:** to use photos of the new low-floor and electric MTC buses, add them under `assets/img/photos/` and replace the stock photos in the page sources. Use only photos you own or have permission to use.

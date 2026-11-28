@@ -133,13 +133,33 @@ NAV = [
     ("solutions", None, "Solutions"),
     ("contact", "contact.html", "Contact"),
 ]
-PRODUCTS = [
-    ("avls", "avls.html", "dashboard", "AVLS Platform", "100 modules: tracking, video, crew &amp; revenue", ""),
-    ("mnvr", "mnvr.html", "server", "MNVR On-board Unit", "Video, tracking &amp; vehicle health", ""),
-    ("adas", "adas.html", "car", "ADAS Camera", "Forward collision &amp; lane warnings", "new"),
-    ("dms", "dms.html", "user", "Driver Monitoring (DMS)", "Drowsiness &amp; distraction alerts", "new"),
-    ("vision", "vision.html", "eye", "Vision Safety Suite", "ADAS · DMS · 360° surround view", ""),
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import products as catalog  # noqa: E402  (generated ITMS product pages)
+
+# Hand-written product pages, then the generated ones from build/products.py.
+# (slug, href, icon, name, short line, category, flag)
+CORE = [
+    ("avls", "avls.html", "dashboard", "AVLS Platform", "100 modules: tracking, video, crew &amp; revenue", "platform", ""),
+    ("mnvr", "mnvr.html", "server", "MNVR On-board Unit", "Video, tracking &amp; vehicle health", "platform", ""),
+    ("adas", "adas.html", "car", "ADAS Camera", "Forward collision &amp; lane warnings", "safety", "new"),
+    ("dms", "dms.html", "user", "Driver Monitoring (DMS)", "Drowsiness &amp; distraction alerts", "safety", "new"),
 ]
+CATALOG = CORE + [(p["slug"], p["slug"] + ".html", p["icon"], p["name"], p["short"], p["cat"], "")
+                  for p in catalog.PRODUCTS]
+PRODUCT_KEYS = {c[0] for c in CATALOG} | {"vision", "products"}
+# Kept for the footer: the headline products.
+PRODUCTS = [(k, h, ic, t, d, f) for k, h, ic, t, d, c, f in CATALOG
+            if k in ("avls", "mnvr", "adas", "dms", "surround-360", "afc", "led-destination-board")]
+
+
+def catalog_lookup(slug):
+    for c in CATALOG:
+        if c[0] == slug:
+            return c
+    raise KeyError(slug)
+
+
 SOLUTIONS = [
     ("smart-city", "city", "Smart City &amp; ITMS"),
     ("oem", "factory", "Bus manufacturers"),
@@ -156,16 +176,18 @@ def header(active: str) -> str:
     items = []
     for key, href, label in NAV:
         if key == "products":
-            cur = " is-current" if active in ("avls", "mnvr", "adas", "dms", "vision") else ""
-            cards = "".join(
-                f'<a class="mega__item" href="{h}"{" aria-current=page" if k == active else ""}>'
-                f'<span class="mega__icon">{icon(ic)}</span><span><strong>{t}'
-                f'{" <em class=tag-new>New</em>" if flag else ""}</strong><small>{d}</small></span></a>'
-                for k, h, ic, t, d, flag in PRODUCTS)
+            cur = " is-current" if active in PRODUCT_KEYS else ""
+            cols = []
+            for cat, label in catalog.CATEGORIES:
+                links = "".join(
+                    f'<a class="mega__link" href="{h}"{" aria-current=page" if k == active else ""}>{icon(ic)}'
+                    f'<span>{t}{" <em class=tag-new>New</em>" if flag else ""}</span></a>'
+                    for k, h, ic, t, d, c, flag in CATALOG if c == cat)
+                cols.append(f'<div class="mega__col"><p class="mega__label">{label}</p>{links}</div>')
             items.append(
                 f'<li class="nav__item has-menu{cur}"><button class="nav__link" type="button" aria-expanded="false">'
-                f'Products {chev}</button><div class="mega glass"><div class="mega__grid">{cards}</div>'
-                f'<a class="mega__foot" href="index.html#products">See the whole ecosystem {arrow}</a></div></li>')
+                f'Products {chev}</button><div class="mega mega--wide glass"><div class="mega__cols">{"".join(cols)}</div>'
+                f'<a class="mega__foot" href="products.html">See all {len(CATALOG)} products {arrow}</a></div></li>')
         elif key == "solutions":
             cur = " is-current" if active == "solutions" else ""
             links = "".join(
@@ -183,7 +205,8 @@ def header(active: str) -> str:
     for key, href, label in NAV:
         if key == "products":
             drawer.append('<p class="drawer__label">Products</p>')
-            drawer += [f'<a href="{h}">{icon(ic)}{t}</a>' for _, h, ic, t, _, _ in PRODUCTS]
+            drawer.append(f'<a href="products.html">{icon("layers")}All {len(CATALOG)} products</a>')
+            drawer += [f'<a href="{h}">{icon(ic)}{t}</a>' for k, h, ic, t, _, _, _ in CATALOG if k in ("avls", "mnvr", "adas", "dms")]
         elif key == "solutions":
             drawer.append('<p class="drawer__label">Solutions</p>')
             drawer += [f'<a href="solutions.html#{a}">{icon(ic)}{t}</a>' for a, ic, t in SOLUTIONS]
@@ -237,7 +260,7 @@ def footer() -> str:
         <p>Your one-stop telematics partner for end-to-end transportation solutions — from the device in the vehicle to the command centre.</p>
         <p class="footer-made">{icon("pin")} Designed &amp; engineered in Chennai, India</p>
       </div>
-      <div class="footer-col"><h4>Products</h4><ul>{prods}</ul></div>
+      <div class="footer-col"><h4>Products</h4><ul>{prods}<li><a href="products.html">All products →</a></li></ul></div>
       <div class="footer-col"><h4>Solutions</h4><ul>{sols}</ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#advantage">Why Prime Edge</a></li><li><a href="about.html#careers">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="footer-col footer-col--contact"><h4>Reach us</h4>
@@ -278,6 +301,15 @@ def org_jsonld() -> str:
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
+def theme_style(meta: dict) -> str:
+    t = meta.get("theme")
+    if not t:
+        return ""
+    a, b = t
+    return (f' style="--cyan:{a};--cyan-2:{b};'
+            f'--grad:linear-gradient(120deg,color-mix(in srgb,{a} 70%,#0b2a44) 0%,{a} 100%)"')
+
+
 def page(meta: dict, body: str) -> str:
     title = meta["title"]
     desc = meta["description"]
@@ -311,7 +343,7 @@ def page(meta: dict, body: str) -> str:
 <script>document.documentElement.classList.replace("no-js","js");</script>
 {org_jsonld()}
 </head>
-<body class="page-{slug}">
+<body class="page-{slug}"{theme_style(meta)}>
 {header(meta.get("nav", ""))}
 <main id="main">
 {body}
@@ -384,6 +416,158 @@ def avls_explorer() -> str:
             f'<div class="mx__panels">{"".join(panels)}</div></div>')
 
 
+# --------------------------------------------------------------------------- generated product pages
+def _mini(slug):
+    k, h, ic, t, d, c, f = catalog_lookup(slug)
+    return (f'<a class="mini glass" href="{h}"><span class="icon-badge">{icon(ic)}</span>'
+            f'<span><strong>{t}</strong><small>{d}</small></span>{icon("chev-right")}</a>')
+
+
+def product_shot(p) -> str:
+    photo = ROOT / "assets" / "img" / "products" / f'{p["slug"]}.webp'
+    if photo.exists():
+        inner = f'<img src="assets/img/products/{p["slug"]}.webp" alt="{p["name"]} by Prime Edge" fetchpriority="high">'
+    else:
+        inner = catalog.SHOT[p["slug"]].replace('<svg ', f'<svg role="img" aria-label="{p["name"]} by Prime Edge" ', 1)
+    return f'<div class="prod-stage__spot"></div>{inner}<div class="prod-stage__floor"></div>'
+
+
+def product_body(p) -> str:
+    a, b = p["theme"]
+    feats = "".join(f'<div class="card glass spot shine"><span class="icon-badge">{icon(ic)}</span><h3>{t}</h3><p>{d}</p></div>'
+                    for ic, t, d in p["features"])
+    steps = "".join(f'<div class="flow__step card glass spot shine"><span class="icon-badge">{icon(ic)}</span>'
+                    f'<span class="num">{i:02d}</span><h3>{t}</h3><p>{d}</p></div>'
+                    for i, (ic, t, d) in enumerate(p["steps"], 1))
+    hi = "".join(f"<li>{icon('check')} {h}</li>" for h in p["highlights"])
+    fors = "".join(f'<span class="chip">{icon("check")} {x}</span>' for x in p["for"])
+    works = "".join(_mini(x) for x in p["works"])
+    l1, l2 = p["h1"]
+    subject = p["name"].replace("&", "and").replace(" ", "%20").replace('"', "")
+    return f"""<section class="page-hero prod-hero">
+  <div class="prod-hero__glow" aria-hidden="true"></div>
+  <div class="container page-hero__grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="products.html"><span>Products</span></a><span>{p["name"]}</span></nav>
+      <p class="eyebrow" data-reveal>{p["eyebrow"]}</p>
+      <h1 class="h1" data-reveal style="--d:.08s">{l1} <span class="grad-text">{l2}</span></h1>
+      <p class="lead" data-reveal style="--d:.16s">{p["lead"]}</p>
+      <div class="btn-row" data-reveal style="--d:.24s">
+        <a class="btn btn--primary shine" href="mailto:{EMAIL}?subject=Datasheet%20request%3A%20{subject}">Request datasheet {icon("arrow")}</a>
+        <a class="btn btn--glass" href="contact.html">Talk to us</a>
+      </div>
+      <ul class="hero__trust" data-reveal style="--d:.32s">{hi}</ul>
+    </div>
+    <div class="prod-stage" data-reveal style="--d:.15s">{product_shot(p)}</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">Features</p>
+      <h2 class="h2">What {p["name"]} <span class="grad-text">does for you</span></h2>
+    </div>
+    <div class="grid grid-3" data-stagger=".06">{feats}</div>
+  </div>
+</section>
+
+<section class="section section--alt" id="sheet">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">Product sheet</p>
+      <h2 class="h2">{p["name"]} <span class="grad-text">at a glance</span></h2>
+    </div>
+    <div class="sheet-grid">
+      <div class="sheet glass" data-reveal>
+        <div class="sheet__top">{logo()}<span>Product sheet</span></div>
+        <h3>{p["name"]}</h3>
+        <p class="sheet__sub">{p["eyebrow"]}</p>
+        <dl class="sheet__rows">
+          <div><dt>What it does</dt><dd>{p["short"]}</dd></div>
+          <div><dt>Key capabilities</dt><dd><ul>{"".join(f"<li>{x}</li>" for x in p["highlights"])}</ul></dd></div>
+          <div><dt>Connects to</dt><dd>{", ".join(catalog_lookup(x)[3] for x in p["works"])}</dd></div>
+          <div><dt>Built for</dt><dd>{", ".join(p["for"])}</dd></div>
+          <div><dt>Specifications</dt><dd>Full datasheet, fitment options and pricing on request.</dd></div>
+        </dl>
+        <a class="btn btn--primary shine" href="mailto:{EMAIL}?subject=Datasheet%20request%3A%20{subject}">Request datasheet {icon("arrow")}</a>
+      </div>
+      <div class="sheet-live" data-reveal style="--d:.1s">
+        <div class="pv-frame glass">{catalog.ANIM[p["slug"]]}</div>
+        <p class="sheet-live__cap"><span class="live">In action</span> How {p["name"]} works on the bus</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">From the bus <span class="grad-text">to the control room</span></h2>
+    </div>
+    <div class="flow" data-stagger=".1">{steps}</div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split">
+    <div data-reveal>
+      <p class="eyebrow">Built for</p>
+      <h2 class="h2">Who uses <span class="grad-text">{p["name"]}</span></h2>
+      <div class="chip-row">{fors}</div>
+      <p class="lead" style="margin-top:22px">Every Prime Edge product reports into AVLS, so one control room sees the whole bus: location, video, safety, passengers and revenue.</p>
+    </div>
+    <div data-reveal style="--d:.1s">
+      <p class="eyebrow">Works with</p>
+      <div class="mini-list">{works}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="careers glass" data-reveal>
+      <div>
+        <p class="eyebrow">Specifications &amp; pricing</p>
+        <h2 class="h2">Get the <span class="grad-text">{p["name"]}</span> datasheet</h2>
+        <p class="lead" style="margin-top:14px">Tell us about your fleet and we'll send the datasheet, fitment options and a quote, or set up a pilot on your buses.</p>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end"><a class="btn btn--primary shine" href="mailto:{EMAIL}?subject=Datasheet%20request%3A%20{subject}">Request datasheet {icon("arrow")}</a><a class="btn btn--glass" href="products.html">All products</a></div>
+    </div>
+  </div>
+</section>"""
+
+
+def products_overview() -> str:
+    themes = {p["slug"]: p["theme"] for p in catalog.PRODUCTS}
+    blocks = []
+    for cat, label in catalog.CATEGORIES:
+        cards = []
+        for k, h, ic, t, d, c, flag in CATALOG:
+            if c != cat:
+                continue
+            a, b = themes.get(k, ("#36b0eb", "#7fd0f7"))
+            new = ' <em class="tag-new">New</em>' if flag else ""
+            cards.append(f'<a class="card glass spot shine card--link prod-card" href="{h}" style="--cyan:{a};--cyan-2:{b}">'
+                         f'<span class="icon-badge">{icon(ic)}</span><h3>{t}{new}</h3><p>{d}</p>'
+                         f'<span class="link-arrow" style="margin-top:14px">View product {icon("arrow")}</span></a>')
+        blocks.append(f'<div class="prod-cat" id="{cat}" data-reveal><h2 class="mx__group">{label}<span>{len(cards)}</span></h2>'
+                      f'<div class="grid grid-3">{"".join(cards)}</div></div>')
+    return "".join(blocks)
+
+
+def build_products(root: Path):
+    out = []
+    for p in catalog.PRODUCTS:
+        meta = {"slug": p["slug"], "nav": p["slug"], "theme": p["theme"],
+                "title": f'{p["name"]} — {p["eyebrow"]} for Buses | Prime Edge',
+                "description": p["lead"]}
+        (root / f'{p["slug"]}.html').write_text(page(meta, product_body(p)), encoding="utf-8")
+        out.append(f'{p["slug"]}.html')
+    return out
+
+
 # Pages of the previous primeedge.in site, sent to their new home so old links and
 # search results keep working. GitHub Pages has no server redirects, so each one is
 # a tiny page with an instant meta refresh (search engines treat it as a move).
@@ -405,13 +589,13 @@ REDIRECTS = {
     "public-transport-management-system.html": "solutions.html#public-transport",
     "school-transport-management-systems.html": "solutions.html#school",
     "surveillance-and-monitoring.html": "solutions.html#surveillance",
-    "vehicle-tracking-system.html": "avls.html",
+    "vehicle-tracking-system.html": "ais140.html",
     "long-range-surveillance-camera.html": "mnvr.html",
-    "automatic-fare-collection-systems.html": "mnvr.html",
-    "onboard-wifi.html": "mnvr.html",
-    "passenger-counting-systems.html": "mnvr.html",
-    "passenger-infotainment-system.html": "mnvr.html",
-    "tyre-pressure-monitoring-system.html": "mnvr.html",
+    "automatic-fare-collection-systems.html": "afc.html",
+    "onboard-wifi.html": "wifi-box.html",
+    "passenger-counting-systems.html": "people-counter.html",
+    "passenger-infotainment-system.html": "monitor-10.html",
+    "tyre-pressure-monitoring-system.html": "tpms.html",
 }
 
 
@@ -431,7 +615,7 @@ def redirect_page(target: str) -> str:
 """
 
 
-TOKEN = re.compile(r"\{\{\s*(icon|logo|avls):([\w-]+)\s*\}\}")
+TOKEN = re.compile(r"\{\{\s*(icon|logo|avls|products):([\w-]+)\s*\}\}")
 
 
 def render_tokens(text: str) -> str:
@@ -439,6 +623,8 @@ def render_tokens(text: str) -> str:
         kind, name = m.group(1), m.group(2)
         if kind == "icon":
             return icon(name)
+        if kind == "products":
+            return products_overview() if name == "overview" else str(len(CATALOG))
         if kind == "avls":
             return avls_explorer() if name == "modules" else str(avls_modules.counts()[name])
         return logo()
@@ -466,6 +652,7 @@ def main():
         out = ROOT / f"{path.stem}.html"
         out.write_text(html, encoding="utf-8")
         built.append(out.name)
+    built += build_products(ROOT)
     for old, target in REDIRECTS.items():
         (ROOT / old).write_text(redirect_page(target), encoding="utf-8")
     urls = [SITE_URL + ("" if n == "index.html" else n) for n in built if n != "404.html"]

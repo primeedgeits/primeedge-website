@@ -140,5 +140,11 @@
     location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 
+  /* Counters that tick up inside product animations */
+  if (!reduce) $$("[data-tick]").forEach((el) => {
+    let n = parseInt(el.dataset.tickStart || el.textContent, 10) || 0;
+    setInterval(() => { n += 1; el.textContent = n; }, parseInt(el.dataset.tickEvery, 10) || 1500);
+  });
+
   $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
