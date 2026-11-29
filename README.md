@@ -33,9 +33,9 @@ After changing CSS or JS, raise `VERSION` in `build/build.py` and rebuild, so vi
 
 ## How the theme works
 
-- **Look:** "tech glass". A light canvas with slowly drifting colour glows and a faint grid (`.ambient`), frosted-glass surfaces (`.glass`, and `.glass--dark` on the navy `.section--dark` bands). Colours come from the logo and are set as variables at the top of `assets/css/style.css`.
+- **Look:** light tech theme. A light canvas with soft colour glows and a faint grid (`.ambient`) and white frosted-glass cards (`.glass`). The home hero photo, photo bands (`.photo-band`), photo page heroes, the footer and the product animation panels stay deep navy: the dark-scope rule near the top of `assets/css/style.css` re-declares the colour variables for them. Each product page sets its own `--cyan` / `--cyan-2` on `<body>`; `--accent-text` (readable accent for text on white) is derived from it.
 - **Shine:** `.shine` adds a diagonal light sweep. It loops on buttons and plays once when a card is hovered. `.spot` adds a soft highlight that follows the cursor on glass cards.
-- **Logo:** `assets/img/logo.png` (the supplied artwork, transparent background). On the dark footer it sits on a white chip.
+- **Logo:** `assets/img/logo-dark.png` (the supplied artwork with its white background removed, 2×) on light backgrounds; `assets/img/logo-light.png` on dark ones (footer, product devices).
 - **Menus, mobile drawer, reveal-on-scroll, count-up numbers, tabs and the contact form:** `assets/js/main.js` (no libraries).
 - Visitors who turn on "reduce motion" in their system settings get a still version.
 - `assets/js/scene3d.js` and `assets/vendor/three/` are no longer used by the pages. They are kept only for `tools/render.html`, which regenerates the product images.
@@ -105,7 +105,7 @@ three.js (MIT licence) is included in `assets/vendor/three/`. Fonts are Sora, Ma
 
 - `assets/img/photos/` are free stock photos from Unsplash (Unsplash License, commercial use allowed): night bus by Kovács Aladár, highway light trails by Markus Spiske, city light trails by Benjamin Chambon, bus driver by Marjan Blan, bus terminal by Alfandri Fitrahadi.
 - `assets/img/screens/` are AVLS screenshots from the product deck. Vehicle numbers, registration plates, IMEIs and the signed-in user are blurred. Blur any new screenshot the same way before adding it.
-- `assets/img/logo-light.png` is the supplied logo with PRIME and EDGE lifted to light colours for the dark theme. `assets/img/logo.png` is the original.
+- `assets/img/logo.png` is the supplied original. `logo-dark.png` is it with the white background removed (header, product sheets). `logo-light.png` has PRIME and EDGE lifted to light colours for dark backgrounds.
 
 ### Product pages
 

@@ -26,7 +26,7 @@ PHONE = "+91 44 4276 9950"
 PHONE_LINK = "+914442769950"
 EMAIL = "info@primeedge.in"
 ADDRESS = "No. 36, 4th Floor, GRR Business Centre, Vaidhyaraman Street, T. Nagar, Chennai – 600 017"
-VERSION = "5"                                # bump to make browsers fetch new CSS/JS
+VERSION = "6"                                # bump to make browsers fetch new CSS/JS
 
 # --------------------------------------------------------------------------- icons
 ICONS = {
@@ -119,9 +119,10 @@ def icon(name: str, extra: str = "") -> str:
 # --------------------------------------------------------------------------- logo
 # The brand logo is the supplied artwork. logo-light.png is the same artwork with
 # PRIME/EDGE lifted to light tones for the dark theme (logo.png is the original).
-def logo(cls: str = "logo", eager: bool = False) -> str:
+def logo(cls: str = "logo", eager: bool = False, light: bool = False) -> str:
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return (f'<img class="{cls}" src="assets/img/logo-light.png?v={VERSION}" alt="Prime Edge" '
+    src = "logo-light.png" if light else "logo-dark.png"
+    return (f'<img class="{cls}" src="assets/img/{src}?v={VERSION}" alt="Prime Edge" '
             f'width="250" height="80" decoding="async" {load}>')
 
 
@@ -256,7 +257,7 @@ def footer() -> str:
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
-        {logo()}
+        {logo(light=True)}
         <p>Your one-stop telematics partner for end-to-end transportation solutions — from the device in the vehicle to the command centre.</p>
         <p class="footer-made">{icon("pin")} Designed &amp; engineered in Chennai, India</p>
       </div>
@@ -325,7 +326,7 @@ def page(meta: dict, body: str) -> str:
 <title>{title}</title>
 <meta name="description" content="{desc}">{robots}
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#050d18">
+<meta name="theme-color" content="#f4f7fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prime Edge">
 <meta property="og:title" content="{title}">
@@ -609,8 +610,8 @@ def redirect_page(target: str) -> str:
 <link rel="canonical" href="{url}">
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace("{target}");</script>
-</head><body style="background:#050d18;color:#e6eef7;font-family:system-ui,sans-serif;padding:40px">
-<p>This page has moved to <a style="color:#36b0eb" href="{target}">{target}</a>.</p>
+</head><body style="background:#f4f7fb;color:#0b2235;font-family:system-ui,sans-serif;padding:40px">
+<p>This page has moved to <a style="color:#1f7fb8" href="{target}">{target}</a>.</p>
 </body></html>
 """
 
